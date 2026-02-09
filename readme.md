@@ -1,123 +1,177 @@
-# Hidden Markov Model – Summary - 2024
+# Hidden Markov Model – Weather State Prediction (Python)
 
-## Academic Context
+An **academic implementation of a Hidden Markov Model (HMM)** trained using the **Baum–Welch (Forward–Backward EM) algorithm** to infer hidden weather states from observable environmental signals.
 
-This repository contains a team project developed for the **Stochastic Processes** course (2024). The project implements a Hidden Markov Model (HMM) for weather state prediction using the Baum–Welch algorithm. The model learns transition and emission probabilities for three hidden weather states (Sunny, Cloudy, Rainy) from a sequence of discrete observations (Temperature, Humidity, Wind Speed). The implementation includes numerical scaling for stability, Laplace smoothing, and a complete suite of visual analytics.
-
----
-
-## 1. Project Overview
-
-**Course:** Stochastic Processes
-**Project Type:** Team Project
-**Goal:**
-Train an HMM to learn weather transition patterns and predict hidden states from observation sequences using the Forward–Backward Expectation–Maximization algorithm (Baum–Welch).
-
-**Hidden States:** Sunny, Cloudy, Rainy
-**Observations:** Temperature, Humidity, Wind Speed
-**Training Length:** 20 observations
-**Algorithm Features:**
-
-* Scaled forward-backward computation
-* Laplace smoothing (α = 0.1)
-* Convergence detection using log-likelihood change
+**Context:** Stochastic Processes – University Coursework (2024)  
+**Type:** Team Project  
+**Domain:** Probabilistic Models · Time Series · Statistical Learning
 
 ---
 
-## 2. Methodology
+## Project Overview
 
-### Forward–Backward Algorithm
+This project implements a **discrete Hidden Markov Model** to learn and predict **hidden weather states** based on sequences of observable measurements.
 
-The forward pass computes probabilities up to each time step; the backward pass computes probabilities of future observations. Scaling coefficients are used to maintain numerical stability.
+The model captures:
+- Temporal dependencies between hidden states
+- Probabilistic relationships between states and observations
+- Uncertainty inherent in stochastic systems
 
-### Expectation–Maximization
-
-* **E-Step:** Computes γ (state probabilities) and ξ (transition expectations).
-* **M-Step:** Updates the transition (A) and emission (B) matrices using regularized counts.
-
-### Convergence
-
-Training stops when the log-likelihood change is less than 1e-6 or after 100 iterations.
+The focus is on **correct probabilistic modeling, numerical stability, and interpretability**, rather than large-scale prediction.
 
 ---
 
-## 3. Results
+## Problem Formulation
 
-### Model Validation
+### Hidden States
+- Sunny  
+- Cloudy  
+- Rainy  
 
-The trained model satisfies all probability constraints:
+### Observations
+- Temperature  
+- Humidity  
+- Wind Speed  
 
-* Initial state distribution sums to 1
-* Rows of the transition matrix sum to 1
-* Rows of the emission matrix sum to 1
+### Objective
+Given a sequence of observations, learn:
+- Initial state distribution (π)
+- State transition matrix (A)
+- Emission probability matrix (B)
 
-### Learned Patterns
-
-* Sunny exhibits moderate persistence and transitions primarily to Cloudy.
-* Cloudy serves as an intermediate state between Sunny and Rainy.
-* Rainy typically transitions to Cloudy before returning to Sunny.
-
----
-
-## 4. Visualizations
-
-Included visual outputs:
-
-* State transition diagram
-* Confusion matrix
-* Transition probability heatmap
-* Emission probability visualization
-* State probability evolution over time
-* Comparison of initial vs. trained parameters
-* Interactive prediction vs. observation plot
+using **unsupervised learning** via the **Baum–Welch algorithm**.
 
 ---
 
-## 5. Technical Implementation
+## Core Algorithms Implemented
 
-### Stability and Regularization
+### 1. Forward–Backward Algorithm
 
-Scaling techniques prevent underflow during probability multiplication.
-Laplace smoothing ensures robust parameter estimates even with limited data.
+- Computes likelihoods of partial observation sequences
+- Uses **scaling coefficients** to avoid numerical underflow
+- Forms the probabilistic backbone of EM optimization
 
-### Tools Used
+### 2. Baum–Welch (Expectation–Maximization)
 
-* NumPy
-* NetworkX
-* Matplotlib
-* Seaborn
-* Plotly
+**E-Step**
+- Computes:
+  - γ (state occupation probabilities)
+  - ξ (state transition expectations)
 
----
+**M-Step**
+- Updates transition and emission matrices
+- Applies **Laplace smoothing (α = 0.1)** for robustness
 
-## 6. Key Findings
+### 3. Convergence Control
 
-* The algorithm converges reliably with valid probability distributions.
-* The model learns meaningful weather transition patterns.
-* Visualizations confirm effective learning and accurate sequence predictions.
-* The model displays stable and interpretable internal behavior.
-
----
-
-## 7. Limitations and Future Work
-
-### Limitations
-
-* Training data limited to 20 observations
-* Only three discrete weather states
-* Assumes first-order Markov property
-* Time-invariant parameters
-
-### Possible Extensions
-
-* Use larger, seasonal datasets
-* Introduce continuous-emission HMMs
-* Perform out-of-sample validation
-* Integrate real meteorological data
-* Explore higher-order or hierarchical HMM variants
+- Log-likelihood–based stopping criterion
+- Training stops when:
+  - Δ log-likelihood < 1e-6  
+  - or max iterations reached (100)
 
 ---
 
-## 8. Conclusion
+## Architecture
 
-This team project demonstrates a full Hidden Markov Model implementation for the Stochastic Processes course. The system successfully applies the Baum–Welch algorithm to learn meaningful transition and emission structures from limited data. With strong numerical stability, clear visualizations, and interpretable results, this project forms a solid foundation for more advanced probabilistic modeling and forecasting applications.
+The implementation follows a **clear probabilistic pipeline**:
+
+- Observation preprocessing
+- Scaled forward pass
+- Scaled backward pass
+- Expectation computation (γ, ξ)
+- Parameter re-estimation (A, B, π)
+- Convergence monitoring
+- Visualization & analysis
+
+Each component is modular and independently verifiable.
+
+---
+
+## Results & Learned Dynamics
+
+### Model Validity
+- All probability distributions are normalized
+- Transition and emission matrices satisfy stochastic constraints
+- Log-likelihood increases monotonically during training
+
+### Interpretable Patterns
+- Sunny shows moderate self-persistence
+- Cloudy acts as a transitional state
+- Rainy typically transitions through Cloudy before Sunny
+
+These patterns align with intuitive meteorological behavior.
+
+---
+
+## Visual Analytics
+
+The project includes a rich visualization suite:
+
+- State transition diagram
+- Transition probability heatmap
+- Emission probability visualization
+- State probability evolution over time
+- Confusion matrix
+- Initial vs trained parameter comparison
+- Interactive prediction vs observation plots
+
+Visualizations serve both **validation** and **interpretability** purposes.
+
+---
+
+## Technology Stack
+
+- **Language:** Python  
+- **Libraries:**
+  - NumPy (numerical computation)
+  - NetworkX (state graphs)
+  - Matplotlib & Seaborn (static visualization)
+  - Plotly (interactive plots)
+
+---
+
+## Engineering Focus
+
+This project emphasizes:
+- Probabilistic modeling
+- Stochastic process theory
+- Numerical stability in EM algorithms
+- Interpretability of learned parameters
+- Clean scientific code structure
+
+It is designed as a **theoretical + applied probabilistic modeling project**, not a black-box ML system.
+
+---
+
+## Limitations
+
+- Small training sequence (20 observations)
+- Discrete emission space
+- First-order Markov assumption
+- Time-invariant parameters
+
+---
+
+## Possible Extensions
+
+- Larger and real-world meteorological datasets
+- Continuous-emission HMMs (Gaussian HMM)
+- Out-of-sample evaluation
+- Seasonal or non-stationary models
+- Higher-order or hierarchical HMMs
+
+---
+
+## Documentation
+
+The repository includes:
+- Mathematical derivations
+- Algorithm explanations
+- Visualization outputs
+- Training diagnostics
+
+---
+
+**Status:** Completed academic project  
+**Scope:** Probabilistic modeling & stochastic processes  
+**Type:** Algorithmic implementation (Python)
